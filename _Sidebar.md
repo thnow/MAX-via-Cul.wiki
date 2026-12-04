@@ -1,0 +1,30 @@
+**[MAX! via CUL](Home)**
+
+**English**
+- [Installation and setup](Installation-and-Setup)
+- [Pairing and reset](Pairing-and-Reset)
+- [Common workflows](Common-Workflows)
+- [Dashboard cards](Dashboard-Cards)
+- [Vacation mode](Vacation-Mode)
+- [External room sensor](Room-Sensor)
+- [Window contacts](Window-Contacts)
+- [Entities and diagnostics](Entities-and-Diagnostics)
+- [Topology and migration](Topology)
+- [Services and examples](Services-and-Examples)
+- [Radio budget](Radio-Budget-and-Reliability)
+- [Troubleshooting](Troubleshooting)
+- [Development](Development)
+
+**[Deutsch](DE-Startseite)**
+- [Schnellstart](DE-Schnellstart)
+- [Einrichtung](DE-Einrichtung)
+- [Anlernen und Reset](DE-Anlernen-und-Reset)
+- [Dashboard-Karten](DE-Dashboard-Karten)
+- [Urlaub und Sommermodus](DE-Urlaub-und-Sommermodus)
+- [Raumfühler](DE-Raumfuehler)
+- [Fensterkontakte, Eco-Taster](DE-Fensterkontakte-und-Eco-Taster)
+- [Entitäten und Diagnose](DE-Entitaeten-und-Diagnose)
+- [Topologie und Migration](DE-Topologie-und-Migration)
+- [Services und Beispiele](DE-Services-und-Beispiele)
+- [Funkbudget](DE-Funkbudget-und-Stabilitaet)
+- [Entwicklung](DE-Entwicklung)

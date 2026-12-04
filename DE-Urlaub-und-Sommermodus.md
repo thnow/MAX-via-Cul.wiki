@@ -1,0 +1,102 @@
+# Urlaub und Sommermodus
+
+*Deutsch · [English](Home) · [Übersicht](DE-Startseite)*
+
+## Urlaubsmodus
+
+Fuer Abwesenheiten nutzt die Integration den eingebauten Urlaubsmodus der
+MAX!-Thermostate: Jedes Thermostat bekommt die Urlaubstemperatur zusammen mit
+einem Endzeitpunkt, haelt diese Temperatur und kehrt zum Endzeitpunkt
+**selbststaendig** zu seinem Wochenprogramm zurueck. Das funktioniert auch,
+wenn Home Assistant oder der CUL waehrend des Urlaubs nicht laufen.
+
+Am CUL-Geraet gibt es dafuer:
+
+| Entitaet | Bedeutung |
+| --- | --- |
+| Urlaubsmodus (Schalter) | Ein = alle angemeldeten Thermostate und Wandthermostate in den Urlaub, Aus = vorzeitig zurueck |
+| Urlaub: Temperatur | Temperatur waehrend der Abwesenheit, Standard 16 °C |
+| Urlaub: Rueckkehr (Datum) und (Uhrzeit) | Tag und Uhrzeit der Rueckkehr (Standard-Uhrzeit 18:00) |
+| Urlaub: Vorheizen | So viele Stunden vor der Rueckkehr gehen die Thermostate zurueck ins Programm |
+
+Ablauf und Verhalten:
+
+- MAX! kennt fuer das Ende nur volle und halbe Stunden; der Zeitpunkt wird
+  (nach Abzug der Vorheizzeit) auf :00 bzw. :30 abgerundet.
+- Jedes Thermostat bestaetigt den Befehl. Der Schalter zeigt in seinen
+  Attributen pro Geraet `confirmed`, `pending` oder `failed`; nicht bestaetigte
+  Geraete werden automatisch erneut versucht. Wandthermostate werden zuerst
+  gesetzt, damit sie ihre Raeume nicht mit dem Wochenprogramm ueberschreiben.
+- Die Integration merkt sich den Zustand vor dem Urlaub. Thermostate, die
+  vorher manuell (oder aus) waren, werden danach wieder so gesetzt; alle
+  anderen laufen einfach im Wochenprogramm weiter.
+- Schalter aus = vorzeitige Rueckkehr: alle Thermostate gehen sofort zurueck.
+- Aendert man Temperatur oder Rueckkehr waehrend des Urlaubs, wird neu
+  gesendet (z. B. Urlaub verlaengern).
+- Fensterkontakte und externe Raumfuehler arbeiten im Urlaub normal weiter.
+- Die Wochenprogramm-Karte zeigt „Urlaub bis …“ an.
+
+Am bequemsten geht das mit der mitgelieferten Karte (wird automatisch als
+Ressource registriert):
+
+```yaml
+type: custom:cul-max-vacation-card
+```
+
+| Vor dem Urlaub | Waehrend des Urlaubs |
+|---|---|
+| ![Urlaubskarte](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/vacation-card.png) | ![Urlaubskarte waehrend des Urlaubs](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/vacation-card-active.png) |
+
+Sie zeigt im Normalbetrieb Rueckkehr (Datum, Uhrzeit), Temperatur und
+Vorheizen mit einem Knopf „Urlaub starten“ fuer die ganze Wohnung. Waehrend des
+Urlaubs zeigt sie Rueckkehr, Temperatur, wann die Thermostate zurueck ins
+Programm gehen und wie viele den Urlaub bestaetigt haben, dazu „Aendern“ und
+„Urlaub beenden“.
+
+Fuer Automationen oder nur einzelne Raeume gibt es die Dienste
+`cul_max.start_vacation` (optional `temperature`, `end`, `preheat_hours`,
+`entity_ids`, `areas`) und `cul_max.end_vacation`:
+
+```yaml
+action: cul_max.start_vacation
+data:
+  temperature: 16
+  end: "2026-12-27 18:00"
+  preheat_hours: 2
+```
+
+Mit dem Standard-Sendebudget dauert das Setzen einer ganzen Wohnung ein bis
+zwei Minuten, die Warteschlange verteilt die Befehle automatisch.
+
+
+## Sommermodus
+
+| Sommermodus starten | Sommermodus aktiv |
+|---|---|
+| ![Sommermodus in der Urlaubskarte](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/summer-card.png) | ![Urlaubskarte bei aktivem Sommermodus](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/summer-card-active.png) |
+
+Ist die Heizsaison vorbei, schaltet der Sommermodus alle Thermostate dauerhaft
+um – unten in der Urlaubskarte ueber *Sommermodus …* oder mit dem Schalter
+`Sommermodus` am Geraet `MAX! CUL`:
+
+- **Aus – Ventil zu** (4,5 °C): nichts heizt, auch wenn die Therme noch laeuft.
+- **Ein – Ventil ganz offen** (30,5 °C): entlastet den Ventilstoessel; nur
+  sinnvoll, wenn die Heizung selbst abgeschaltet ist.
+
+Die Wahl gilt ueber die Auswahl `Sommermodus Ventil` am CUL-Geraet; im laufenden
+Sommermodus wird eine Aenderung sofort an alle Thermostate geschickt.
+
+- Beim Beenden geht jedes Thermostat in seinen Zustand von vorher zurueck
+  (meist das Wochenprogramm). Wer im Sommer ein Thermostat von Hand verstellt
+  hat, behaelt diese Einstellung.
+- Die woechentliche Entkalkungsfahrt der Thermostate laeuft weiter.
+- Die Wochenprogramm-Karte zeigt *Sommermodus – Wochenprogramm pausiert*
+  statt nur „Aus“ (im Urlaub entsprechend *Urlaub bis …*).
+- Raumthermometer senden in dieser Zeit nichts an die Thermostate; ein Urlaub
+  ist gesperrt.
+- Nicht erreichbare Thermostate bekommen den Befehl erneut, auch nach einem
+  Neustart.
+
+Fuer Automationen: `cul_max.start_summer` (optional `valve: closed` oder `open`)
+und `cul_max.end_summer`. Der Sommermodus endet nur, wenn man ihn beendet –
+bewusst ohne Enddatum.
