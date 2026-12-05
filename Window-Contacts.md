@@ -85,10 +85,12 @@ A virtual contact behaves like a real MAX! window contact:
   climate entity shows at once whether it entered or left the window-open
   temperature.
 - Quick open/close sequences are delivered in order, each one acknowledged.
-- The current state is re-sent every 50 minutes (real contacts report hourly)
-  and once about 2 minutes after startup, so a lost telegram cannot keep a
-  thermostat at its window-open temperature. Unconfirmed deliveries are
-  retried with growing intervals (60 s up to 50 min).
+- A state is sent until the thermostat confirms it: unconfirmed deliveries
+  are retried with growing intervals (60 s up to 50 min), also after a
+  restart, so a lost telegram cannot keep a thermostat at its window-open
+  temperature. A confirmed state is not repeated: in auto mode a thermostat
+  treats every "closed" as "window was closed" and returns to its program,
+  which would undo a temporary change.
 - These re-sends are background traffic: they leave the reserve for
   interactive commands untouched and use at most 2 repeats. A thermostat that
   stops answering therefore cannot use up the send budget of all other

@@ -155,11 +155,13 @@ Ein virtueller Kontakt verhaelt sich wie ein echter MAX!-Fensterkontakt:
   Thermostats, die Climate-Entitaet zeigt also sofort, ob es die
   Fenster-offen-Temperatur uebernommen oder verlassen hat.
 - Schnelles Auf/Zu wird der Reihe nach zugestellt und jeweils bestaetigt.
-- Der aktuelle Zustand wird alle 50 Minuten erneut gesendet (echte Kontakte
-  melden sich stuendlich) und einmal etwa 2 Minuten nach dem Start. Ein
-  verlorenes Telegramm kann ein Thermostat so nicht dauerhaft in der
-  Fenster-offen-Temperatur festhalten. Unbestaetigte Zustellungen werden mit
-  wachsendem Abstand (60 s bis 50 min) wiederholt.
+- Ein Zustand wird gesendet, bis der Thermostat ihn bestaetigt:
+  Unbestaetigte Zustellungen werden mit wachsendem Abstand (60 s bis 50 min)
+  wiederholt, auch nach einem Neustart. Ein verlorenes Telegramm kann ein
+  Thermostat so nicht dauerhaft in der Fenster-offen-Temperatur festhalten.
+  Ein bestaetigter Zustand wird nicht wiederholt: Im Automatikmodus versteht
+  der Thermostat jedes „geschlossen“ als „Fenster wurde geschlossen“ und
+  kehrt zum Wochenprogramm zurueck – eine voruebergehende Aenderung waere weg.
 - Diese Wiederholungen laufen als Hintergrundverkehr: Sie lassen die Reserve
   fuer Bedienbefehle unangetastet und wiederholen hoechstens 2 Mal. Ein
   Thermostat, das nicht mehr antwortet, kann so nicht das Sendebudget aller
