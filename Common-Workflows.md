@@ -42,9 +42,11 @@ integration then acts as a wall thermostat for that room. Details in the
 
 ### Boost duration per thermostat
 
-Each radiator thermostat has a *Boost duration* (0, 5, 10, 15, 20, 25, 30 or
+Each thermostat has a *Boost duration* (0, 5, 10, 15, 20, 25, 30 or
 60 minutes) and a *Boost valve position* (0–100 %) on its device page, e.g.
-15 minutes for a large living room and 5 for a small bedroom. Decalcification
+15 minutes for a large living room and 5 for a small bedroom. A wall
+thermostat counts down its own boost duration: set the same value there as on
+the radiator thermostats of the room. Decalcification
 time and valve limits are set with `cul_max.set_valve_config`. The thermostat
 cannot report these values, so they show as unknown until set here; the first
 write sends the factory settings for the rest. Details in the

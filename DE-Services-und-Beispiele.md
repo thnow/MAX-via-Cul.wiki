@@ -257,8 +257,8 @@ laesst sich ein angefangener Entwurf wieder verwerfen.
 
 ## Boost-Dauer und Ventileinstellungen
 
-Wie in der Original-MAX!-Software laesst sich pro Heizkoerperthermostat
-einstellen, was die Boost-Taste macht, und dazu Entkalkung und Ventilgrenzen
+Wie in der Original-MAX!-Software laesst sich pro Thermostat einstellen,
+was die Boost-Taste macht, und bei Heizkoerperthermostaten dazu Entkalkung und Ventilgrenzen
 (FHEM: `boostDuration`, `boostValveposition`, `decalcification`,
 `maxValveSetting`, `valveOffset`). Am Thermostat gibt es dafuer:
 
@@ -289,9 +289,11 @@ Wichtig:
   Entkalkung Samstag 12 Uhr, maximal 100 %, Offset 0 %). Wer in der
   Cube-Software etwas anderes eingestellt hatte, gibt diese Werte beim ersten
   Mal mit an.
-- Nur Heizkoerperthermostate haben diese Einstellungen. Ein Wandthermostat
-  startet den Boost, jedes verknuepfte Heizkoerperthermostat nutzt dann seine
-  eigene Boost-Dauer.
+- Ein Wandthermostat hat nur die beiden Boost-Werte; sie bestimmen seinen
+  eigenen Countdown. Jedes verknuepfte Heizkoerperthermostat nutzt seine eigene
+  Boost-Dauer. Deshalb an allen Thermostaten eines Raums dieselbe Dauer
+  einstellen, sonst beendet das Wandthermostat den Boost frueher oder spaeter
+  als die Heizkoerper.
 - Mehrere Aenderungen kurz hintereinander (z. B. Dauer und Ventiloeffnung)
   gehen nach 5 s als ein Telegramm raus. Gespeichert wird erst nach der
   Bestaetigung des Thermostats.

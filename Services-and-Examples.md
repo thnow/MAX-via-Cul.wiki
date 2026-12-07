@@ -115,8 +115,8 @@ data:
 
 ## Boost duration and valve settings
 
-As in the original MAX! software, each radiator thermostat can be told what
-its boost button does, plus decalcification and valve limits (FHEM:
+As in the original MAX! software, each thermostat can be told what its
+boost button does, plus decalcification and valve limits of radiator thermostats (FHEM:
 `boostDuration`, `boostValveposition`, `decalcification`, `maxValveSetting`,
 `valveOffset`). The thermostat gets:
 
@@ -147,8 +147,10 @@ Good to know:
   (boost 5 min / 80 %, decalcification Saturday 12:00, maximum 100 %, offset
   0 %). If you had set something else in the Cube software, give those values
   the first time.
-- Only radiator thermostats have these settings. A wall thermostat starts the
-  boost; each linked radiator thermostat then uses its own boost duration.
+- A wall thermostat only has the two boost values, and they set its own
+  countdown. Each linked radiator thermostat uses its own boost duration, so
+  set the same duration on all thermostats of a room. Otherwise the wall
+  thermostat leaves boost earlier or later than the radiators.
 - Several changes in a row (e.g. duration and valve position) go out after
   5 s as one telegram. They are stored only after the thermostat confirmed.
 - The values are also attributes of the climate entity
