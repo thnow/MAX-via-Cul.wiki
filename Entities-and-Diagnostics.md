@@ -39,6 +39,8 @@ Feedback and display:
   manual at exactly its eco or comfort temperature shows that preset.
 - Changes made on a wall thermostat (knob, mode button) are applied directly
   from its `SetTemperature` telegram.
+- Wall thermostats have a `select` **Display**: show the target or the actual
+  temperature. The device reports which one is set.
 
 Changes to the schedule and configuration entities are stored as drafts.
 Press **Save Configuration** to send them to the device, or **Discard Draft**

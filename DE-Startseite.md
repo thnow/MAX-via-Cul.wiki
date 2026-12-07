@@ -30,4 +30,6 @@ Heizkörperthermostate arbeiten auch ohne laufenden Home Assistant zusammen.
 | [Funkbudget und Stabilität](DE-Funkbudget-und-Stabilitaet) | 1-%-Regel, Sendereihenfolge, Wiederholungen |
 | [Entwicklung](DE-Entwicklung) | Architektur, Tests, Übersetzungen, Lizenz, Dank |
 
+Verwandtes Projekt: [eq3_max](https://github.com/ma-schmitz/eq3_max) von ma-schmitz, eine weitere Home-Assistant-Integration für MAX! über CUL.
+
 Fragen und Ideen: [Discussions](https://github.com/thnow/MAX-via-Cul/discussions) · Fehler: [Issues](https://github.com/thnow/MAX-via-Cul/issues) · Änderungen: [Changelog](https://github.com/thnow/MAX-via-Cul/blob/main/README.md#changelog)

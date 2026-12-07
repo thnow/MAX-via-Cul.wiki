@@ -46,6 +46,8 @@ Rueckmeldung und Anzeige:
   es das passende Preset.
 - Aenderungen am Wandthermostat (Drehrad, Modustaste) werden direkt aus dessen
   `SetTemperature`-Telegramm uebernommen.
+- Wandthermostate haben ein `select` **Anzeige**: Soll- oder Ist-Temperatur im
+  Display. Das Geraet meldet selbst, was eingestellt ist.
 
 
 ## Diagnose

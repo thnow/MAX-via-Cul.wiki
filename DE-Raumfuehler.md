@@ -43,6 +43,9 @@ So funktioniert es:
   regelmaessig (erweitertes Sendebudget alle 8 min, Standard alle 20 min). Jede
   Meldung weckt das Thermostat und muss bestaetigt werden – deshalb nicht
   oefter als noetig; Heizkoerper reagieren ohnehin traege.
+- Eine fallende Temperatur geht in Schritten von hoechstens 1 °C raus, damit
+  das Thermostat einen starken Abfall nicht fuer ein offenes Fenster haelt.
+  Nach dem Lueften hinkt der Wert deshalb ein paar Minuten hinterher.
 - Das Wochenprogramm bleibt auf dem Thermostat: mitgeschickt wird der Sollwert
   laut Profil, ausser er wurde seit dem letzten Schaltpunkt geaendert (in Home
   Assistant oder am Drehrad). Bei offenem Fenster wird nie die

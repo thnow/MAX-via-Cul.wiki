@@ -66,4 +66,6 @@ itself, fully local.
 | [Troubleshooting](Troubleshooting) | Common problems and known limitations |
 | [Development](Development) | Architecture, tests, translations, license |
 
+Related project: [eq3_max](https://github.com/ma-schmitz/eq3_max) by ma-schmitz, another Home Assistant integration for MAX! via CUL.
+
 Questions and ideas: [Discussions](https://github.com/thnow/MAX-via-Cul/discussions) · Bugs: [Issues](https://github.com/thnow/MAX-via-Cul/issues) · Changes: [Changelog](https://github.com/thnow/MAX-via-Cul/blob/main/README.md#changelog)

@@ -31,7 +31,9 @@ of a thermostat in another room makes it repeat its message a few times
 target temperature like a real wall thermostat, on changes of 0.5 K or more (at most
 every 3 min, 5 min with the standard send budget – every message wakes the
 thermostat), on a new target and periodically (every 8 min with an extended send budget, 20 min
-otherwise); each message must be acknowledged. The week program stays on the
+otherwise); each message must be acknowledged. A falling temperature is sent in
+steps of at most 1 °C, so that the thermostat does not take a sharp drop for an
+open window; after airing it therefore lags a few minutes behind. The week program stays on the
 thermostat: the target sent is the profile value unless it was changed (Home
 Assistant or the knob) after the current profile segment began; the window-open
 temperature is never sent as target. If the sensor is unavailable or its value
