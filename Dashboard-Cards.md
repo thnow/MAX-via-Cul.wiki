@@ -63,6 +63,9 @@ in the card (e.g. a kitchen without wall thermostat) all of them change.
 only" fills the editor so it can still be adjusted; "whole week" shows a
 preview and then uploads all known days (identical days are skipped).
 
+**Room vacation:** the airplane at the top lowers only this room until a date,
+see [Room vacation](Vacation-Mode#room-vacation).
+
 **Several thermostats in one card:** "⋮" opens a chooser; tapping a
 thermostat's status row opens exactly that one.
 
@@ -81,7 +84,8 @@ migrated to the embedded path in storage mode. In YAML mode, register
 Reload the browser after initial registration or an update if necessary.
 
 Options: `entity` or `entities`, `title`, `show_current_temp` (default `true`),
-`editable` (default `true`) and `quick_change` (default `true`).
+`editable` (default `true`), `quick_change` (default `true`) and
+`room_vacation` (default `true`).
 
 Several radiator thermostats in a room without a wall thermostat can share one
 card:

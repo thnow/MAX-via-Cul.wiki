@@ -52,7 +52,7 @@ vacation" button for the whole flat. During a vacation it shows the return
 time, temperature, when the thermostats go back to their program and how many
 confirmed, plus "change" and "end vacation".
 
-For automations or single rooms use `cul_max.start_vacation` (optional
+For automations use `cul_max.start_vacation` (optional
 `temperature`, `end`, `preheat_hours`, `entity_ids`, `areas`) and
 `cul_max.end_vacation`:
 
@@ -66,3 +66,43 @@ data:
 
 With the standard send budget a whole flat takes one to two minutes; the
 queue spreads the commands automatically.
+
+
+## Room vacation
+
+To lower just one room for a while (a guest room, a home office during the
+holidays), tap the small airplane at the top of its week program card. Enter
+return date, time and temperature and press "Starten" (start):
+
+| Start | While the room is away |
+|---|---|
+| ![Room vacation form in the week program card](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/room-vacation-form.png) | ![Week program card while the room is away](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/room-vacation-active.png) |
+
+- The thermostat holds the temperature and returns to its week program by
+  itself, even if Home Assistant is down. The week program is not changed.
+- "Beenden" (end) brings the room back early. The airplane opens the form again
+  to change date or temperature.
+- Every room has its own temperature and return time. Thermostats linked to
+  those in the card (wall thermostat, other radiators) are included.
+- As with the vacation mode, the end is rounded down to :00 or :30, and
+  thermostats that were in manual mode are set back to it.
+- Together with a vacation of the whole house: when the house leaves, a room
+  that is away longer keeps its own vacation, otherwise the house takes over. A
+  room that comes back while the house is still away joins the house vacation
+  instead of heating up.
+- Summer mode can only be started when no room is on vacation.
+- `room_vacation: false` in the card configuration hides the airplane.
+
+For automations:
+
+```yaml
+action: cul_max.start_room_vacation
+data:
+  areas: [guest_room]        # or entity_ids: [climate.guest_room]
+  end: "2026-12-20 18:00"
+  temperature: 17
+```
+
+`cul_max.end_room_vacation` with the same `areas` or `entity_ids` ends it
+early. The climate entity shows a running room vacation in its attribute
+`room_vacation`.

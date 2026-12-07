@@ -19,6 +19,9 @@ pro Thermostat raus; bei mehreren Thermostaten in der Karte (z. B. Kueche ohne
 Wandthermostat) gilt die Aenderung fuer alle. „Zurueck zum Plan“ hebt sie
 sofort auf. Abschalten mit `quick_change: false`.
 
+**Raum-Urlaub:** Das Flugzeug oben in der Karte senkt nur diesen Raum bis zu
+einem Datum ab, siehe [Raum-Urlaub](DE-Urlaub-und-Sommermodus#raum-urlaub).
+
 **Programm aus einem anderen Raum:** Im Tages-Editor oeffnet „Aus anderem Raum
 uebernehmen …“ eine Auswahl der anderen MAX!-Thermostate mit bekanntem
 Programm (nach Bereich sortiert). „Nur dieser Tag“ fuellt den Editor, man kann
@@ -110,7 +113,8 @@ Hinweise:
 - Das Drei-Punkte-Symbol oeffnet das Mehr-Infos-Dialogfenster der
   Climate-Entitaet (bei mehreren Thermostaten erst eine Auswahl).
 - Optionen: `entity` oder `entities`, `title`, `show_current_temp`
-  (Standard an), `editable` (Standard an), `quick_change` (Standard an).
+  (Standard an), `editable` (Standard an), `quick_change` (Standard an),
+  `room_vacation` (Standard an).
 
 
 ## Karte fuer die Funk-Warteschlange

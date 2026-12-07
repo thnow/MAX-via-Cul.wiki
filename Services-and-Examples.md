@@ -15,7 +15,7 @@ Most people only need the cards; the services are for automations and repairs.
 | Rooms and links | `create_room_association`, `delete_room_association`, `rebuild_room_association`, `associate_devices`, `deassociate_devices`, `set_group_id`, `remove_group_id`, `add_link_partner`, `remove_link_partner` |
 | Room sensor | `set_external_temperature_sensor` |
 | Virtual window contacts | `create_virtual_shutter_contact`, `set_virtual_contact_source`, `send_virtual_shutter_contact_state`, `delete_virtual_device` |
-| Vacation and summer | `start_vacation`, `end_vacation`, `start_summer`, `end_summer` |
+| Vacation and summer | `start_vacation`, `end_vacation`, `start_room_vacation`, `end_room_vacation`, `start_summer`, `end_summer` |
 | Maintenance | `sync_time`, `wake_thermostats`, `export_topology`, `import_topology` |
 
 All services live in the `cul_max` domain (e.g. `cul_max.start_vacation`).
@@ -32,7 +32,7 @@ association, time synchronisation and cleanup dry runs.
 | --- | --- |
 | Pairing and naming | `start_pairing`, `set_device_name` |
 | Temperature and schedules | `set_temperature_config`, `set_valve_config`, `set_desired_temperature`, `set_week_profile`, `set_week_profile_days` |
-| Vacation | `start_vacation`, `end_vacation` |
+| Vacation | `start_vacation`, `end_vacation`, `start_room_vacation`, `end_room_vacation` |
 | Time and wake-up | `sync_time`, `wake_thermostats` |
 | Device associations | `set_group_id`, `remove_group_id`, `add_link_partner`, `remove_link_partner`, `associate_devices`, `deassociate_devices` |
 | Virtual contacts | `create_virtual_shutter_contact`, `set_virtual_contact_source`, `delete_virtual_device`, `send_virtual_shutter_contact_state` |

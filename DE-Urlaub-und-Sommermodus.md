@@ -53,7 +53,7 @@ Urlaubs zeigt sie Rueckkehr, Temperatur, wann die Thermostate zurueck ins
 Programm gehen und wie viele den Urlaub bestaetigt haben, dazu „Aendern“ und
 „Urlaub beenden“.
 
-Fuer Automationen oder nur einzelne Raeume gibt es die Dienste
+Fuer Automationen gibt es die Dienste
 `cul_max.start_vacation` (optional `temperature`, `end`, `preheat_hours`,
 `entity_ids`, `areas`) und `cul_max.end_vacation`:
 
@@ -67,6 +67,48 @@ data:
 
 Mit dem Standard-Sendebudget dauert das Setzen einer ganzen Wohnung ein bis
 zwei Minuten, die Warteschlange verteilt die Befehle automatisch.
+
+
+## Raum-Urlaub
+
+Soll nur ein Raum eine Zeit lang abgesenkt werden (Gaestezimmer, Homeoffice in
+den Ferien), das kleine Flugzeug oben in seiner Wochenprogramm-Karte antippen.
+Rueckkehr (Datum, Uhrzeit) und Temperatur eingeben und „Starten“ druecken:
+
+| Starten | Waehrend der Raum im Urlaub ist |
+|---|---|
+| ![Formular fuer den Raum-Urlaub in der Wochenprogramm-Karte](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/room-vacation-form.png) | ![Wochenprogramm-Karte waehrend des Raum-Urlaubs](https://raw.githubusercontent.com/thnow/MAX-via-Cul/main/docs/images/room-vacation-active.png) |
+
+- Das Thermostat haelt die Temperatur und kehrt selbststaendig zum
+  Wochenprogramm zurueck, auch wenn Home Assistant gerade nicht laeuft. Das
+  Wochenprogramm wird nicht veraendert.
+- „Beenden“ holt den Raum vorzeitig zurueck. Ueber das Flugzeug lassen sich
+  Datum und Temperatur aendern.
+- Jeder Raum hat seine eigene Temperatur und Rueckkehr. Thermostate, die mit
+  denen der Karte verknuepft sind (Wandthermostat, weitere Heizkoerper), gehen
+  mit.
+- Wie beim Urlaubsmodus wird das Ende auf :00 bzw. :30 abgerundet, und vorher
+  manuell eingestellte Thermostate werden danach wieder so gesetzt.
+- Zusammen mit einem Urlaub fuer das ganze Haus: Startet der Haus-Urlaub,
+  behaelt ein Raum seinen eigenen Urlaub, wenn dieser laenger dauert; sonst
+  uebernimmt der Haus-Urlaub. Kommt ein Raum zurueck, waehrend das Haus noch
+  weg ist, uebernimmt er den Haus-Urlaub, statt wieder hochzuheizen.
+- Der Sommermodus laesst sich erst starten, wenn kein Raum im Urlaub ist.
+- `room_vacation: false` in der Kartenkonfiguration blendet das Flugzeug aus.
+
+Fuer Automationen:
+
+```yaml
+action: cul_max.start_room_vacation
+data:
+  areas: [gaestezimmer]      # oder entity_ids: [climate.gaestezimmer]
+  end: "2026-12-20 18:00"
+  temperature: 17
+```
+
+`cul_max.end_room_vacation` mit denselben `areas` oder `entity_ids` beendet ihn
+vorzeitig. Das Climate-Entity zeigt einen laufenden Raum-Urlaub im Attribut
+`room_vacation`.
 
 
 ## Sommermodus

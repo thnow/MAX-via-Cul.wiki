@@ -74,6 +74,10 @@ confirms the command and returns to its week program at the return time by
 itself; switching it off ends the vacation early. For automations use
 `cul_max.start_vacation` / `cul_max.end_vacation`.
 
+Only one room is unused for a while? Tap the airplane in its week program card
+and enter return and temperature
+([room vacation](Vacation-Mode#room-vacation)).
+
 ### Switch the heating off for the summer
 
 When the heating season is over, open *Sommermodus …* at the bottom of the
