@@ -122,8 +122,11 @@ temperature. So changing one value also writes the others.
 - Values this integration has not written yet show as *unknown*, e.g. after
   pairing. Nothing is ever sent as a guess.
 - A change on the device page waits while other values are unknown; a notice
-  under *Settings > System > Repairs* lists them. Once they are set, the change
-  goes out and the notice disappears. *Discard Draft* drops the change.
+  under *Settings > System > Repairs* lists them. **Fix** in that notice sends
+  the change with the factory settings for the unknown values (after a
+  confirmation that lists them) – fine for devices that still run the factory
+  settings. Or set them yourself; then the change goes out and the notice
+  disappears. *Discard draft* drops the change.
 - The service refuses a call that leaves unknown values out and names them:
   give all of them the first time, later single values are enough.
 

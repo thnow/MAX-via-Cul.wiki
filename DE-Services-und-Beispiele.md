@@ -266,8 +266,11 @@ Maximaltemperatur. Wer einen Wert aendert, schreibt also auch die anderen.
   *unbekannt*, z. B. nach dem Anlernen. Geratene Werte werden nie gesendet.
 - Eine Aenderung auf der Geraeteseite wartet, solange andere Werte unbekannt
   sind; ein Hinweis unter *Einstellungen > System > Reparaturen* nennt sie.
-  Sind sie gesetzt, geht die Aenderung raus und der Hinweis verschwindet.
-  *Discard Draft* verwirft die Aenderung.
+  **Beheben** in diesem Hinweis sendet die Aenderung mit den
+  Werkseinstellungen fuer die unbekannten Werte (nach einer Rueckfrage, die
+  sie auflistet) – passend fuer Geraete, die noch mit Werkseinstellungen
+  laufen. Oder man setzt sie selbst; dann geht die Aenderung raus und der
+  Hinweis verschwindet. *Entwurf verwerfen* verwirft die Aenderung.
 - Der Dienst lehnt einen Aufruf ab, der unbekannte Werte weglaesst, und nennt
   sie: beim ersten Mal alle angeben, danach reichen einzelne Werte.
 
