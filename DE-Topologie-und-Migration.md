@@ -43,6 +43,11 @@ type: custom:cul-max-topology-card
 
 ## Topologie sichern
 
+Die Datei muss eine `.json`-Datei im Home-Assistant-Konfigurationsordner sein
+(Unterordner gehen, versteckte Ordner wie `.storage` nicht) oder in einem
+Ordner aus `allowlist_external_dirs` liegen. Export und Import sind nur fuer
+Administratoren.
+
 ```yaml
 service: cul_max.export_topology
 data:

@@ -112,6 +112,39 @@ data:
   window_open_duration: 15
 ```
 
+### Unknown values
+
+A MAX! thermostat cannot report its settings, and the telegram
+(ConfigTemperatures) always carries all seven values: comfort, eco,
+window-open temperature and duration, temperature offset, minimum and maximum
+temperature. So changing one value also writes the others.
+
+- Values this integration has not written yet show as *unknown*, e.g. after
+  pairing. Nothing is ever sent as a guess.
+- A change on the device page waits while other values are unknown; a notice
+  under *Settings > System > Repairs* lists them. Once they are set, the change
+  goes out and the notice disappears. *Discard Draft* drops the change.
+- The service refuses a call that leaves unknown values out and names them:
+  give all of them the first time, later single values are enough.
+
+```yaml
+action: cul_max.set_temperature_config
+data:
+  entity_id: climate.bathroom_thermostat
+  comfort_temperature: 21.0
+  eco_temperature: 17.0
+  window_open_temperature: 12.0
+  window_open_duration: 15
+  measurement_offset: 0.0
+  minimum_temperature: 4.5
+  maximum_temperature: 30.5
+```
+
+> **Moved from a MAX! Cube?** Devices paired before version 0.6.20 keep the
+> values stored so far as known – usually the factory settings after the reset
+> (as above), or what you set here. If you changed settings in the Cube software
+> and did not reset the device, set all values of each thermostat once.
+
 
 ## Boost duration and valve settings
 
@@ -123,9 +156,10 @@ boost button does, plus decalcification and valve limits of radiator thermostats
 - `select` **Boost duration**: 0 (off), 5, 10, 15, 20, 25, 30 or 60 minutes.
   The MAX! protocol has no other values (e.g. 3 minutes).
 - `number` **Boost valve position**: 0–100 % in steps of 5.
+- Radiator thermostats only: `select` **Decalcification day**, `number`
+  **Decalcification hour**, **Maximum valve opening** and **Valve offset**.
 
-Decalcification, maximum valve opening and valve offset are set by the
-service:
+The same with the service:
 
 ```yaml
 action: cul_max.set_valve_config
@@ -143,10 +177,9 @@ Good to know:
 
 - All six values travel in *one* telegram (ConfigValve) and are always
   written together. The thermostat cannot report them. Values never set here
-  show as *unknown*; the first write sends the factory settings for them
-  (boost 5 min / 80 %, decalcification Saturday 12:00, maximum 100 %, offset
-  0 %). If you had set something else in the Cube software, give those values
-  the first time.
+  show as *unknown*, and as with the temperatures a change waits until they are
+  given (see [Unknown values](#unknown-values)). The factory settings are
+  boost 5 min / 80 %, decalcification Saturday 12:00, maximum 100 %, offset 0 %.
 - A wall thermostat only has the two boost values, and they set its own
   countdown. Each linked radiator thermostat uses its own boost duration, so
   set the same duration on all thermostats of a room. Otherwise the wall

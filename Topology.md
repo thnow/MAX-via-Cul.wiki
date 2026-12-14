@@ -39,6 +39,11 @@ type: custom:cul-max-topology-card
 
 ## Back up and restore the topology
 
+The file must be a `.json` file in the Home Assistant configuration directory
+(subfolders are fine, hidden folders such as `.storage` are not) or in a
+directory listed in `allowlist_external_dirs`. Export and import are
+admin-only.
+
 Export:
 
 ```yaml

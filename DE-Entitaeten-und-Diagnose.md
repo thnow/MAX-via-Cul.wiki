@@ -12,7 +12,10 @@ Fuer Heizkoerper- und Wandthermostate:
   Temperatursensor eines HA-Bereichs
 - `text`-Entitaet fuer Wochenprofile
 - `number`-Entitaeten fuer Komfort-/Tagtemperatur, Eco-/Nachttemperatur,
-  Fenster-offen-Temperatur und Fenster-offen-Dauer
+  Fenster-offen-Temperatur und Fenster-offen-Dauer, Minimal- und
+  Maximaltemperatur sowie Boost- und Ventilwerte; „unbekannt“, solange die
+  Integration den Wert nicht geschrieben hat (das Geraet kann ihn nicht
+  melden)
 - `button`-Entitaeten fuer `Save Configuration` und `Discard Draft`
 - optionale Lovelace-Karte fuer eine kompakte Wochenplan-Ansicht
 

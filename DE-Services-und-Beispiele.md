@@ -234,6 +234,7 @@ Geraetekonfiguration:
 - `ecoTemperature` = Nacht-/Absenktemperatur
 - `windowOpenTemperature` = Zieltemperatur bei offenem Fenster
 - `windowOpenDuration` = Dauer der Fenster-offen-Absenkung
+- dazu Temperatur-Offset sowie Minimal- und Maximaltemperatur
 
 In Home Assistant erscheinen sie als `number`-Entitaeten am Thermostat.
 Alternativ kann alles gesammelt ueber den Service gesetzt werden:
@@ -254,6 +255,41 @@ landen zuerst als Entwurf im UI und werden erst ueber den Button
 `Save Configuration` wirklich aufs Geraet geschrieben. Mit `Discard Draft`
 laesst sich ein angefangener Entwurf wieder verwerfen.
 
+### Unbekannte Werte
+
+Ein MAX!-Thermostat kann seine Einstellungen nicht melden, und das Telegramm
+(ConfigTemperatures) enthaelt immer alle sieben Werte: Komfort, Eco,
+Fenster-offen-Temperatur und -Dauer, Temperatur-Offset, Minimal- und
+Maximaltemperatur. Wer einen Wert aendert, schreibt also auch die anderen.
+
+- Werte, die diese Integration noch nicht geschrieben hat, zeigt HA als
+  *unbekannt*, z. B. nach dem Anlernen. Geratene Werte werden nie gesendet.
+- Eine Aenderung auf der Geraeteseite wartet, solange andere Werte unbekannt
+  sind; ein Hinweis unter *Einstellungen > System > Reparaturen* nennt sie.
+  Sind sie gesetzt, geht die Aenderung raus und der Hinweis verschwindet.
+  *Discard Draft* verwirft die Aenderung.
+- Der Dienst lehnt einen Aufruf ab, der unbekannte Werte weglaesst, und nennt
+  sie: beim ersten Mal alle angeben, danach reichen einzelne Werte.
+
+```yaml
+service: cul_max.set_temperature_config
+data:
+  entity_id: climate.thermostat_bad
+  comfort_temperature: 21.0
+  eco_temperature: 17.0
+  window_open_temperature: 12.0
+  window_open_duration: 15
+  measurement_offset: 0.0
+  minimum_temperature: 4.5
+  maximum_temperature: 30.5
+```
+
+> **Vom MAX! Cube umgezogen?** Geraete, die vor Version 0.6.20 angelernt
+> wurden, behalten die bisher gespeicherten Werte als bekannt – meist die
+> Werkseinstellungen nach dem Reset (wie oben) oder das, was hier eingestellt
+> wurde. Wer in der Cube-Software etwas geaendert und das Geraet nicht
+> zurueckgesetzt hat, setzt bei jedem Thermostat einmal alle Werte.
+
 
 ## Boost-Dauer und Ventileinstellungen
 
@@ -265,8 +301,10 @@ was die Boost-Taste macht, und bei Heizkoerperthermostaten dazu Entkalkung und V
 - `select` **Boost-Dauer**: 0 (aus), 5, 10, 15, 20, 25, 30 oder 60 Minuten.
   Andere Werte (z. B. 3 Minuten) kennt das MAX!-Protokoll nicht.
 - `number` **Boost-Ventiloeffnung**: 0–100 % in 5er-Schritten.
+- Nur Heizkoerperthermostate: `select` **Entkalkung: Wochentag**, `number`
+  **Entkalkung: Uhrzeit**, **Maximale Ventiloeffnung** und **Ventil-Offset**.
 
-Entkalkung, maximale Ventiloeffnung und Ventil-Offset setzt der Dienst:
+Dasselbe per Dienst:
 
 ```yaml
 action: cul_max.set_valve_config
@@ -284,11 +322,10 @@ Wichtig:
 
 - Alle sechs Werte stehen in *einem* Telegramm (ConfigValve) und werden immer
   zusammen geschrieben. Das Thermostat kann sie nicht zurueckmelden. Werte,
-  die nie hier gesetzt wurden, zeigt HA als *unbekannt*; beim ersten Schreiben
-  werden fuer sie die Werkseinstellungen gesendet (Boost 5 min / 80 %,
-  Entkalkung Samstag 12 Uhr, maximal 100 %, Offset 0 %). Wer in der
-  Cube-Software etwas anderes eingestellt hatte, gibt diese Werte beim ersten
-  Mal mit an.
+  die nie hier gesetzt wurden, zeigt HA als *unbekannt*, und wie bei den
+  Temperaturen wartet eine Aenderung, bis sie angegeben sind (siehe
+  [Unbekannte Werte](#unbekannte-werte)). Werkseinstellungen: Boost 5 min /
+  80 %, Entkalkung Samstag 12 Uhr, maximal 100 %, Offset 0 %.
 - Ein Wandthermostat hat nur die beiden Boost-Werte; sie bestimmen seinen
   eigenen Countdown. Jedes verknuepfte Heizkoerperthermostat nutzt seine eigene
   Boost-Dauer. Deshalb an allen Thermostaten eines Raums dieselbe Dauer
