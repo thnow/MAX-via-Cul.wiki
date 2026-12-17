@@ -47,6 +47,9 @@ Rueckmeldung und Anzeige:
   koennen), `boost` startet den Boost, `none` kehrt ins Wochenprogramm zurueck.
   Steht ein Thermostat manuell genau auf Eco- oder Komforttemperatur, zeigt
   es das passende Preset.
+  Solange Eco- oder Komforttemperatur noch unbekannt sind (das Thermostat kann
+  sie nicht melden), lehnt HA das Preset mit dem Hinweis ab, den Wert einmal
+  auf der Geraeteseite zu setzen.
 - Aenderungen am Wandthermostat (Drehrad, Modustaste) werden direkt aus dessen
   `SetTemperature`-Telegramm uebernommen.
 - Wandthermostate haben ein `select` **Anzeige**: Soll- oder Ist-Temperatur im

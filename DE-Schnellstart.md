@@ -18,9 +18,8 @@
 
 Neu bei MAX! in Home Assistant? So kommt man zum fertigen Heizungs-Dashboard:
 
-1. **Installieren** ueber HACS (benutzerdefiniertes Repository
-   `https://github.com/thnow/MAX-via-Cul`, Kategorie Integration) und Home
-   Assistant neu starten.
+1. **Installieren** ueber HACS: nach **MAX! via CUL** suchen, herunterladen
+   und Home Assistant neu starten.
 2. **Integration hinzufuegen:** *Einstellungen > Geraete & Dienste >
    Integration hinzufuegen > MAX! via CUL*. Netzwerk oder USB waehlen, die
    vorgeschlagene MAX!-Adresse uebernehmen ([Einrichtung](DE-Einrichtung#einrichtung)).

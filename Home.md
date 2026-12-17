@@ -19,7 +19,7 @@ itself, fully local.
 > Flashing replaces the Cube's firmware; the eQ-3 software and app no longer
 > work with it afterwards.
 
-[![Open your Home Assistant instance and add this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=thnow&repository=MAX-via-Cul&category=integration)
+[![Open your Home Assistant instance and show MAX! via CUL in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=thnow&repository=MAX-via-Cul&category=integration)
 
 ## What You Get
 

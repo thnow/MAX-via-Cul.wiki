@@ -39,6 +39,9 @@ Feedback and display:
   comfort temperature (handy for schedulers that can only switch presets),
   `boost` starts boost, `none` returns to the weekly program. A thermostat in
   manual at exactly its eco or comfort temperature shows that preset.
+  While the eco or comfort temperature is still unknown (the thermostat cannot
+  report it), that preset is refused with a hint to set the value once on the
+  device page.
 - Changes made on a wall thermostat (knob, mode button) are applied directly
   from its `SetTemperature` telegram.
 - Wall thermostats have a `select` **Display**: show the target or the actual

@@ -30,21 +30,16 @@ CUL/CUNO host and port from inside your Home Assistant environment.
 
 ### HACS
 
-1. Open HACS.
-2. Open the three-dot menu and choose **Custom repositories**.
-3. Add this repository URL:
+MAX! via CUL is in the HACS default store.
 
-   ```text
-   https://github.com/thnow/MAX-via-Cul
-   ```
+1. Open HACS and search for **MAX! via CUL**.
+2. Open it and choose **Download**.
+3. Restart Home Assistant.
+4. Add the integration from **Settings > Devices & services > Add integration**.
 
-4. Select category **Integration**.
-5. Install **MAX! via CUL**.
-6. Restart Home Assistant.
-7. Add the integration from **Settings > Devices & services > Add integration**.
-
-The My Home Assistant badge above opens the HACS custom repository dialog
-directly when your Home Assistant instance supports it.
+The My Home Assistant badge above opens the integration in HACS directly.
+Added it as a custom repository before? Nothing to do – updates keep coming
+the same way.
 
 ### Manual
 
