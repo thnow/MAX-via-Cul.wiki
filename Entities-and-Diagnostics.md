@@ -61,6 +61,11 @@ Depending on device type, diagnostic entities include:
 - `Last Time Sync`
 - `Expected Week Profile Temperature` and `Week Profile Validation`
 - `Retry Count` and communication status
+- `Signal strength` in dBm: how well the CUL receives the device, the mean of
+  its last 10 telegrams (attribute `last_telegram`: the latest one). Around
+  -60 to -80 dBm is good; below -90 dBm telegrams get lost, and the device
+  is marked in the topology picture. MAX! devices do not report how well they
+  receive the CUL – a high `Retry Count` hints at that direction.
 - `Stale`, indicating that a device has not been heard from for too long
 - `Config Pending`, indicating undelivered configuration
 - `Pairing State`

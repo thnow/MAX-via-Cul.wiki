@@ -68,6 +68,11 @@ Pro bekanntem Geraet zusaetzlich:
 - `sensor` fuer `Week Profile Validation`
 - `sensor` fuer `Retry Count`
 - `sensor` fuer zusammengefassten Kommunikationsstatus
+- `sensor` **Empfangsstaerke** in dBm: wie gut der CUL das Geraet hoert,
+  Mittel der letzten 10 Telegramme (Attribut `last_telegram`: das letzte).
+  Etwa -60 bis -80 dBm ist gut; unter -90 dBm gehen Telegramme verloren, und
+  das Geraet wird im Topologie-Bild markiert. Wie gut das Geraet den CUL hoert,
+  melden MAX!-Geraete nicht – ein hoher `Retry Count` deutet darauf hin.
 - `binary_sensor` fuer `Stale`, wenn ein Geraet zu lange keinen Funkkontakt hatte
 - `binary_sensor` fuer `Config Pending`, wenn ausstehende Geraetekonfigurationen noch nicht zugestellt wurden
 
