@@ -11,7 +11,7 @@ Radiator and wall thermostats expose:
 - A "Measured temperature" sensor, e.g. as the temperature sensor of an area.
 - `text` entities for weekly schedules.
 - `number` entities for comfort, eco and window-open temperatures,
-  window-open duration, minimum and maximum temperature, plus boost and valve
+  window-open duration, temperature offset, minimum and maximum temperature, plus boost and valve
   values; *unknown* as long as this integration has not written the value (the
   device cannot report it).
 - `Save Configuration` and `Discard Draft` buttons.
