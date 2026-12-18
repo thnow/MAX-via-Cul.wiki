@@ -27,6 +27,16 @@ Fuer einen stabilen Betrieb sind ein paar Punkte wichtig:
   laesst immer genug Budget fuer einen interaktiven Befehl uebrig.
 - Die Zeitsynchronisation sendet ein Paket und wartet auf das ACK, statt
   mehrere Pakete blind zu wiederholen.
+- Antwortet ein Geraet auf 3 Befehle in Folge nicht (leere Batterie, ausser
+  Reichweite), wird der automatische Verkehr dorthin gebremst:
+  Raumfuehler-Werte, Fensterkontakt-Zustaende, Wochenprofil-Wiederholungen und
+  Zeitsync gehen nur noch als einzelnes Paket ohne Wiederholungen raus, im
+  Abstand von 2, 4, 8, 16 und dann alle 30 Minuten. Ein totes Geraet kostet
+  so nur noch etwa 2 Pakete pro Stunde statt das ganze Budget. Was du selbst
+  ausloest, geht weiter sofort und mit allen Wiederholungen raus. Sobald vom
+  Geraet wieder irgendetwas empfangen wird, endet die Bremse. Der Sensor
+  *Kommunikation* zeigt waehrenddessen „Antwortet nicht“, das Topologie-Bild
+  „antwortet nicht“, und im Log steht eine Warnung.
 - Beim Verbinden wird das Auto-ACK des CULFW (`Za<eigene Adresse>`) aktiviert.
   Damit bestaetigt der CUL Telegramme von Fensterkontakten und
   Wandthermostaten an die Zentrale sofort, und die Geraete wiederholen sie

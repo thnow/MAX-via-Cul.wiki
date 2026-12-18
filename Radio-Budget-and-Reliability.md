@@ -24,6 +24,15 @@
   budget for one interactive command.
 - Time synchronization sends one packet and waits for its ACK instead of
   blindly repeating several packets.
+- If a device does not answer 3 commands in a row (empty battery, out of
+  range), automatic traffic to it is braked: room sensor values, window contact
+  states, week profile retries and time sync go out as a single packet without
+  repeats, after 2, 4, 8, 16 and then every 30 minutes. A dead device then costs
+  about 2 packets per hour instead of the whole budget. What you trigger
+  yourself still goes out at once with all repeats. As soon as anything is
+  received from the device, the brake ends. Meanwhile the *Communication*
+  sensor shows "Not answering", the topology picture "not answering", and the
+  log has a warning.
 - On connect, culfw auto-ACK (`Za<own address>`) is enabled, so the CUL
   immediately acknowledges telegrams from window contacts and wall thermostats
   to the central and the devices do not repeat them.
